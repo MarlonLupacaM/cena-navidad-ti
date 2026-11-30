@@ -405,29 +405,27 @@ export default function ChristmasPlaylistAndComments() {
             onClick={() => setIsModalOpen(true)}
             className="bg-[#002559] hover:bg-[#001c47] text-white font-bold text-xs py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-[#01ACAD]" />
+            <Plus className="w-3.5 h-3.5 text-white" />
             <span>Agregar comentario</span>
           </button>
         </div>
       </div>
 
-      {/* Tablero de Corcho con Post-its: Exactamente 8 por página (2 filas de 4) */}
+      {/* Tablero Ligero con Post-its: Exactamente 8 por página (2 filas de 4) */}
       <div
-        className="relative rounded-3xl p-5 sm:p-7 min-h-[440px] border-4 border-[#8B5A2B]/40 shadow-inner overflow-hidden"
+        className="relative rounded-3xl p-5 sm:p-7 min-h-[440px] border-2 border-slate-200/90 shadow-inner overflow-hidden"
         style={{
-          backgroundColor: '#DEB887',
+          backgroundColor: '#EFF5F8',
           backgroundImage: `
-            radial-gradient(#C69255 15%, transparent 16%),
-            radial-gradient(#B8860B 15%, transparent 16%),
-            linear-gradient(45deg, rgba(160, 106, 40, 0.15) 25%, transparent 25%, transparent 75%, rgba(160, 106, 40, 0.15) 75%),
-            linear-gradient(45deg, rgba(160, 106, 40, 0.15) 25%, transparent 25%, transparent 75%, rgba(160, 106, 40, 0.15) 75%)
+            radial-gradient(rgba(0, 37, 89, 0.09) 1.25px, transparent 1.25px),
+            linear-gradient(135deg, #F8FAFC 0%, #EFF5F8 55%, #E6F3F5 100%)
           `,
-          backgroundSize: '24px 24px, 24px 24px, 40px 40px, 40px 40px',
-          backgroundPosition: '0 0, 12px 12px, 0 0, 20px 20px'
+          backgroundSize: '20px 20px, 100% 100%',
+          backgroundPosition: '0 0, 0 0'
         }}
       >
-        {/* Post-its Grid: Cuadrícula estricta de máximo 2 filas */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:grid-rows-2 gap-5 sm:grid-flow-row-dense auto-rows-[minmax(215px,1fr)]">
+        {/* Post-its Grid: Cuadrícula estricta de máximo 2 filas en desktop/tablet, altura natural en móvil */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:grid-rows-2 gap-5 sm:grid-flow-row-dense sm:auto-rows-[minmax(215px,1fr)]">
           {visibleNotes.map((note) => {
             const color = POSTIT_COLORS[note.colorIdx % POSTIT_COLORS.length];
             const isDeseo = note.type === 'deseo';
@@ -438,7 +436,7 @@ export default function ChristmasPlaylistAndComments() {
             return (
               <div
                 key={note.id}
-                className={`relative ${color.bg} ${color.text} ${color.border} border p-4 pt-5 pb-5 rounded-xs shadow-lg ${color.shadow} transform ${note.rotation} hover:rotate-0 hover:scale-105 transition-all duration-200 flex flex-col justify-between min-h-[215px] sm:min-h-[225px] h-full select-none ${
+                className={`relative ${color.bg} ${color.text} ${color.border} border p-4 pt-5 pb-5 rounded-xs shadow-lg ${color.shadow} transform ${note.rotation} hover:rotate-0 hover:scale-105 transition-all duration-200 flex flex-col justify-between min-h-[215px] sm:min-h-[225px] sm:h-full select-none ${
                   isLarge ? 'sm:row-span-2' : ''
                 } ${
                   isPinned ? 'ring-2 ring-amber-500/50 shadow-xl' : ''
@@ -477,7 +475,7 @@ export default function ChristmasPlaylistAndComments() {
                   </div>
 
                   {/* Contenido (Lista estructurada o Párrafo) */}
-                  <div className={`flex-1 min-h-0 overflow-y-auto pr-1 select-text ${isLarge ? 'max-h-[390px]' : 'max-h-[165px]'}`}>
+                  <div className="flex-1 min-h-0 overflow-hidden select-text">
                     {parsed.isList ? (
                       <div>
                         {parsed.header && (

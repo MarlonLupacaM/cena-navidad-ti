@@ -28,6 +28,7 @@ import WinnerAndDishesSection from './components/WinnerAndDishesSection';
 import DishVoteConfirmationModal from './components/DishVoteConfirmationModal';
 import SecretAngelSection from './components/SecretAngelSection';
 import AngelVoteModal from './components/AngelVoteModal';
+import ChocolatadaSection from './components/ChocolatadaSection';
 
 export default function App() {
   const [duplicateVoteData, setDuplicateVoteData] = useState(null);
@@ -652,6 +653,8 @@ export default function App() {
               </div>
             </section>
           </>
+        ) : activeTab === 'chocolatada' ? (
+          <ChocolatadaSection />
         ) : (
           <SecretAngelSection
             userAngelVote={userAngelVote}

@@ -23,22 +23,7 @@ export default function SecretAngelSection({
 
   return (
     <div className="space-y-8 sm:space-y-10 animate-in fade-in duration-300">
-      {/* 1. Hero Minimalista */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#01ACAD] block">
-              Dinámica Navideña Oficial
-            </span>
-
-            <h2 className="text-xl sm:text-3xl font-black text-[#002559] tracking-tight">
-              Juego del Ángel Navideño
-            </h2>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Tarjetas en 2 Filas: Regalos Pequeños (S/ 5) y Regalo Principal (S/ 50) */}
+      {/* Tarjetas en 2 Filas: Regalos Pequeños (S/ 5) y Regalo Principal (S/ 50) */}
       <section className="space-y-6 sm:space-y-8">
         {/* Fila 1: Regalos Pequeños (S/ 5) - Data a la IZQUIERDA (50%), Cóndor GRANDE a la DERECHA (50%) */}
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 md:grid-cols-2 items-center gap-6 sm:gap-10 relative overflow-hidden">
@@ -57,24 +42,21 @@ export default function SecretAngelSection({
               </div>
             </div>
 
-            {/* Días de Entrega: 3 columnas en Fila 1 y 2 centradas en Fila 2 */}
+            {/* Días de Entrega: 4 fechas oficiales */}
             <div className="pt-2">
               <span className="text-[11px] font-black text-slate-500 uppercase tracking-wider block mb-2.5">
                 Días de Entrega:
               </span>
-              <div className="grid grid-cols-6 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { dayNum: 'Día 1', date: '01 Dic' },
-                  { dayNum: 'Día 2', date: '03 Dic' },
-                  { dayNum: 'Día 3', date: '10 Dic' },
-                  { dayNum: 'Día 4', date: '15 Dic', customClass: 'col-start-2' },
-                  { dayNum: 'Día 5', date: '17 Dic' }
+                  { dayNum: 'Día 1', date: '03 Dic' },
+                  { dayNum: 'Día 2', date: '10 Dic' },
+                  { dayNum: 'Día 3', date: '15 Dic' },
+                  { dayNum: 'Día 4', date: '17 Dic' }
                 ].map((item) => (
                   <div
                     key={item.dayNum}
-                    className={`col-span-2 p-2.5 sm:p-3 rounded-2xl bg-[#F4F7FB] border border-slate-200/90 text-center space-y-0.5 hover:border-[#01ACAD]/40 transition ${
-                      item.customClass || ''
-                    }`}
+                    className="p-2.5 sm:p-3 rounded-2xl bg-[#F4F7FB] border border-slate-200/90 text-center space-y-0.5 hover:border-[#01ACAD]/40 transition"
                   >
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
                       {item.dayNum}
@@ -225,7 +207,7 @@ export default function SecretAngelSection({
       <section className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-7 shadow-sm space-y-3 sm:space-y-4">
         <div className="flex items-center gap-2">
           <HeartHandshake className="w-4 h-4 sm:w-5 sm:h-5 text-[#01ACAD] shrink-0" />
-          <h3 className="text-sm sm:text-base md:text-lg font-black text-[#002559]">
+          <h3 className="text-lg sm:text-2xl font-black text-[#002559] leading-snug">
             Normas de Convivencia y Buen Compartir
           </h3>
         </div>
@@ -283,16 +265,16 @@ export default function SecretAngelSection({
             </p>
           </div>
 
-          {/* Norma 5: Puntualidad en las 5 Fechas */}
+          {/* Norma 5: Puntualidad en las 4 Fechas */}
           <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F4F7FB] border border-slate-200/70 space-y-1 sm:space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-cyan-100 text-[#01ACAD] font-black text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                 5
               </span>
-              <span className="font-black text-xs sm:text-sm text-slate-800">Puntualidad en las 5 Fechas</span>
+              <span className="font-black text-xs sm:text-sm text-slate-800">Puntualidad en las 4 Fechas</span>
             </div>
             <p className="text-slate-600 leading-relaxed font-medium text-[11px] sm:text-xs">
-              Cumplir puntualmente en los días <strong>01, 03, 10, 15 y 17 de diciembre</strong>. La responsabilidad y puntualidad garantizan que ningún compañero se quede esperando con desilusión mientras otros reciben su detalle.
+              Cumplir puntualmente en los días <strong>03, 10, 15 y 17 de diciembre</strong>. La responsabilidad y puntualidad garantizan que ningún compañero se quede esperando con desilusión mientras otros reciben su detalle.
             </p>
           </div>
 
