@@ -15,17 +15,19 @@ const DOCUMENTS = [
     icon: FileText,
     accentBg: 'bg-rose-50',
     accentText: 'text-rose-600',
-    accentBorder: 'border-rose-200'
+    accentBorder: 'border-rose-200',
+    canPreview: true
   },
   {
     id: 'rubrica',
     title: 'Rúbrica de Evaluación',
-    fileName: 'Rubrica.pdf',
-    href: './chocolatada/Rubrica.pdf',
+    fileName: 'Rubrica.xlsx',
+    href: './chocolatada/Rubrica.xlsx',
     icon: ClipboardCheck,
     accentBg: 'bg-emerald-50',
     accentText: 'text-emerald-600',
-    accentBorder: 'border-emerald-200'
+    accentBorder: 'border-emerald-200',
+    canPreview: false
   }
 ];
 
@@ -146,16 +148,18 @@ export default function ChocolatadaSection() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href={doc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition"
-                    title="Abrir en una pestaña nueva"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#01ACAD]" />
-                    <span>Ver</span>
-                  </a>
+                  {doc.canPreview && (
+                    <a
+                      href={doc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition"
+                      title="Abrir en una pestaña nueva"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#01ACAD]" />
+                      <span>Ver</span>
+                    </a>
+                  )}
                   <a
                     href={doc.href}
                     download={doc.fileName}
