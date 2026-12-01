@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Gift,
   CheckCircle2,
@@ -7,14 +7,38 @@ import {
   ShieldCheck,
   Package,
   HeartHandshake,
-  Scale
+  Scale,
+  Clock
 } from 'lucide-react';
+
+// Fecha límite de inscripción al Juego del Ángel: hoy 1 de diciembre de 2026 a las 23:59:59
+const ANGEL_CLOSING_DATE = new Date(2026, 11, 1, 23, 59, 59);
+
+function getRemainingTime() {
+  const diff = ANGEL_CLOSING_DATE.getTime() - Date.now();
+  if (diff <= 0) {
+    return { hours: '00', minutes: '00', seconds: '00', expired: true };
+  }
+  const hours = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+  const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+  const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  return { hours, minutes, seconds, expired: false };
+}
 
 export default function SecretAngelSection({
   userAngelVote,
   onOpenVoteModal,
   onChangeVote
 }) {
+  const [timeLeft, setTimeLeft] = useState(getRemainingTime);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(getRemainingTime());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   const hasVoted = Boolean(userAngelVote);
   const isNotParticipating = Boolean(
     userAngelVote &&
@@ -139,8 +163,15 @@ export default function SecretAngelSection({
               <div className="pt-1 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
-                  onClick={() => onOpenVoteModal('yes')}
-                  className="w-full sm:w-auto py-2.5 sm:py-3 px-5 sm:px-7 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition-all duration-200 shadow-sm inline-flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  disabled={timeLeft.expired}
+                  onClick={() => {
+                    if (!timeLeft.expired) onOpenVoteModal('yes');
+                  }}
+                  className={`w-full sm:w-auto py-2.5 sm:py-3 px-5 sm:px-7 rounded-2xl font-black text-xs sm:text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 ${
+                    timeLeft.expired
+                      ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed select-none'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm active:scale-95 cursor-pointer'
+                  }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>¡Quiero participar!</span>
@@ -148,12 +179,29 @@ export default function SecretAngelSection({
 
                 <button
                   type="button"
-                  onClick={() => onOpenVoteModal('no')}
-                  className="w-full sm:w-auto py-2.5 sm:py-3 px-4 sm:px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs sm:text-sm transition-all duration-200 inline-flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+                  disabled={timeLeft.expired}
+                  onClick={() => {
+                    if (!timeLeft.expired) onOpenVoteModal('no');
+                  }}
+                  className={`w-full sm:w-auto py-2.5 sm:py-3 px-4 sm:px-6 rounded-2xl border font-bold text-xs sm:text-sm transition-all duration-200 inline-flex items-center justify-center gap-1.5 ${
+                    timeLeft.expired
+                      ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed select-none'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 active:scale-95 cursor-pointer'
+                  }`}
                 >
-                  <XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500" />
+                  <XCircle className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${timeLeft.expired ? 'text-slate-400' : 'text-slate-500'}`} />
                   <span>No voy a participar</span>
                 </button>
+              </div>
+
+              {/* Contador sutil de tiempo restante debajo de los botones */}
+              <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-400 tabular-nums pt-0.5">
+                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span>
+                  {timeLeft.expired
+                    ? '00h : 00m : 00s'
+                    : `${timeLeft.hours}h : ${timeLeft.minutes}m : ${timeLeft.seconds}s`}
+                </span>
               </div>
             </div>
           ) : isNotParticipating ? (
