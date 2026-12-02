@@ -11,8 +11,8 @@ import {
   Clock
 } from 'lucide-react';
 
-// Fecha límite de inscripción al Juego del Ángel: hoy 2 de diciembre de 2026 a las 12:00:00 p. m.
-const ANGEL_CLOSING_DATE = new Date(2026, 11, 2, 12, 0, 0);
+// Fecha límite de inscripción al Juego del Ángel: hoy 2 de diciembre de 2026 a las 4:00:00 p. m.
+const ANGEL_CLOSING_DATE = new Date(2026, 11, 2, 16, 0, 0);
 
 function getRemainingTime() {
   const diff = ANGEL_CLOSING_DATE.getTime() - Date.now();
