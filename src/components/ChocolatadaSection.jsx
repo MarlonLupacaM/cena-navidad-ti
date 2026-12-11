@@ -3,7 +3,8 @@ import {
   Download,
   ExternalLink,
   FileText,
-  ClipboardCheck
+  ClipboardCheck,
+  UserPlus
 } from 'lucide-react';
 
 const DOCUMENTS = [
@@ -31,31 +32,57 @@ const DOCUMENTS = [
   }
 ];
 
-const CONTESTS = [
+export const CHOCOLATADA_CONTESTS = [
   {
+    id: 'tazas',
     title: 'Concurso de Tazas Navideñas',
+    modality: 'individual',
+    ruleSummary:
+      'Participación individual. Exhibirás tu taza navideña (máx. 1 minuto) explicando qué representa la Navidad para ti.',
+    notesLabel: 'Descripción de tu taza',
+    notesPlaceholder: 'Ej. Taza artesanal con diseño de árbol navideño',
     image: './chocolatada/1.jpg',
     bgColor: '#B9E2F5'
   },
   {
+    id: 'trajes',
     title: 'Concurso de Trajes Navideños',
+    modality: 'individual',
+    ruleSummary:
+      'Participación individual. Breve pasarela o presentación de 30 a 45 segundos con vestimenta navideña apropiada para oficina.',
+    notesLabel: 'Temática de tu vestimenta',
+    notesPlaceholder: 'Ej. Suéter navideño, disfraz de duende, accesorios, etc.',
     image: './chocolatada/2.jpg',
     bgColor: '#FFEBD0'
   },
   {
+    id: 'villancicos',
     title: 'Concurso de Villancicos',
+    modality: 'grupal',
+    ruleSummary:
+      'Participación grupal por área (mínimo 3 integrantes por equipo). Presentación en vivo de 2 a 5 minutos.',
+    notesLabel: 'Villancico a interpretar',
+    notesPlaceholder: 'Ej. Los Peces en el Río / Mix navideño',
     image: './chocolatada/3.jpg',
     bgColor: '#E1C4FE'
   },
   {
+    id: 'decoracion',
     title: 'Decoración de Ambientes por Áreas',
+    modality: 'grupal',
+    ruleSummary:
+      'Participación grupal por área. Decoración navideña creativa dentro del espacio de trabajo asignado sin obstruir pasillos.',
+    notesLabel: 'Temática de decoración',
+    notesPlaceholder: 'Ej. Villa navideña con materiales reciclados',
     image: './chocolatada/4.jpg',
     bgColor: '#F0DEC6',
     softEdge: true
   }
 ];
 
-export default function ChocolatadaSection() {
+export default function ChocolatadaSection({
+  onRegisterClick
+}) {
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
       {/* 1. Tarjeta Principal: Banner y Concursos Navideños */}
@@ -81,39 +108,64 @@ export default function ChocolatadaSection() {
               </h3>
 
               <div className="flex flex-col gap-3">
-                {CONTESTS.map((contest) => (
-                  <div
-                    key={contest.title}
-                    style={{ backgroundColor: contest.bgColor }}
-                    className="relative overflow-hidden rounded-2xl border border-slate-200/80 h-24 sm:h-28 md:h-32 flex items-center group"
-                  >
-                    {/* Imagen centrada en su mitad izquierda */}
-                    <div className="w-[38%] sm:w-[40%] h-full flex items-center justify-center p-1.5 sm:p-2 shrink-0 pointer-events-none">
-                      <div className="relative h-full flex items-center justify-center overflow-hidden rounded-xl">
-                        <img
-                          src={contest.image}
-                          alt={contest.title}
-                          className="h-full w-auto max-w-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
-                        />
-                        {contest.softEdge && (
-                          <div
-                            className="absolute inset-0 pointer-events-none"
-                            style={{
-                              boxShadow: `inset 0 0 16px 10px ${contest.bgColor}`
-                            }}
+                {CHOCOLATADA_CONTESTS.map((contest) => {
+                  const isGroup = contest.modality === 'grupal';
+
+                  return (
+                    <div
+                      key={contest.id}
+                      style={{ backgroundColor: contest.bgColor }}
+                      className="relative overflow-hidden rounded-2xl border border-slate-200/80 min-h-[104px] sm:min-h-[118px] md:min-h-[128px] flex items-center group"
+                    >
+                      {/* Imagen centrada en su bloque izquierdo */}
+                      <div className="w-[34%] sm:w-[36%] h-24 sm:h-28 md:h-32 flex items-center justify-center p-1.5 sm:p-2 shrink-0 pointer-events-none">
+                        <div className="relative h-full flex items-center justify-center overflow-hidden rounded-xl">
+                          <img
+                            src={contest.image}
+                            alt={contest.title}
+                            className="h-full w-auto max-w-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
                           />
-                        )}
+                          {contest.softEdge && (
+                            <div
+                              className="absolute inset-0 pointer-events-none"
+                              style={{
+                                boxShadow: `inset 0 0 16px 10px ${contest.bgColor}`
+                              }}
+                            />
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Contenido derecho: modalidad, nombre y botón siempre habilitado */}
+                      <div className="w-[66%] sm:w-[64%] min-w-0 pl-1.5 sm:pl-3 pr-3 sm:pr-5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                        <div className="min-w-0 space-y-1 text-left">
+                          <span
+                            className={`inline-block text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                              isGroup
+                                ? 'bg-white/85 text-indigo-800 border-indigo-200/80'
+                                : 'bg-white/85 text-emerald-800 border-emerald-200/80'
+                            }`}
+                          >
+                            {isGroup ? 'Grupal' : 'Individual'}
+                          </span>
+
+                          <div className="text-xs sm:text-sm md:text-base font-black text-[#002559] leading-snug">
+                            {contest.title}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onRegisterClick?.(contest)}
+                          className="shrink-0 self-start sm:self-center inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#002559] hover:bg-[#001c47] text-white text-[11px] sm:text-xs font-black transition shadow-xs active:scale-95 cursor-pointer"
+                        >
+                          <UserPlus className="w-3.5 h-3.5 text-white shrink-0" />
+                          <span>Inscribirse</span>
+                        </button>
                       </div>
                     </div>
-
-                    {/* Nombre del concurso alineado a la izquierda dentro de su propio div */}
-                    <div className="w-[62%] sm:w-[60%] min-w-0 pl-2 sm:pl-4 pr-4 sm:pr-6 py-3 flex items-center justify-start text-left">
-                      <span className="text-xs sm:text-base md:text-lg font-black text-[#002559] leading-snug">
-                        {contest.title}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

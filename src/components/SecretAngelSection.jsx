@@ -228,14 +228,21 @@ export default function SecretAngelSection({
               </h3>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => onChangeVote('yes')}
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 hover:text-[#002559] transition cursor-pointer"
-                >
-                  <RefreshCw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  <span>¿Deseas editar tu sugerencia de regalo?</span>
-                </button>
+                {timeLeft.expired ? (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-400">
+                    <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <span>Inscripciones cerradas</span>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onChangeVote('yes')}
+                    className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 hover:text-[#002559] transition cursor-pointer"
+                  >
+                    <RefreshCw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <span>¿Deseas editar tu sugerencia de regalo?</span>
+                  </button>
+                )}
               </div>
             </div>
           )}

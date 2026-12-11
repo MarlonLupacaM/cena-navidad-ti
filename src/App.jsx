@@ -12,7 +12,8 @@ import {
   checkEmployeeHasVotedDish,
   getLiveAngelStats,
   insertOrUpdateAngelVote,
-  checkEmployeeHasVotedAngel
+  checkEmployeeHasVotedAngel,
+  insertContestRegistration
 } from './lib/supabase';
 import Header from './components/Header';
 import VenueCard from './components/VenueCard';
@@ -29,6 +30,7 @@ import DishVoteConfirmationModal from './components/DishVoteConfirmationModal';
 import SecretAngelSection from './components/SecretAngelSection';
 import AngelVoteModal from './components/AngelVoteModal';
 import ChocolatadaSection from './components/ChocolatadaSection';
+import ContestRegistrationModal from './components/ContestRegistrationModal';
 
 export default function App() {
   const [duplicateVoteData, setDuplicateVoteData] = useState(null);
@@ -114,8 +116,9 @@ export default function App() {
     }
   }, [userDishVote]);
 
-  // Estados para la pestaña del Juego del Ángel
-  const [activeTab, setActiveTab] = useState('angel'); // 'cena' | 'angel'
+  // Pestaña activa por defecto: Chocolatada
+  const [activeTab, setActiveTab] = useState('chocolatada'); // 'cena' | 'angel' | 'chocolatada'
+  const [registeringContest, setRegisteringContest] = useState(null);
   const [isAngelModalOpen, setIsAngelModalOpen] = useState(false);
   const [angelModalInitialChoice, setAngelModalInitialChoice] = useState('yes');
   const [userAngelVote, setUserAngelVote] = useState(() => {
@@ -532,6 +535,17 @@ export default function App() {
     setTimeout(() => setVoteToast(null), 3500);
   };
 
+  const handleContestRegistrationSubmit = async (registrationData) => {
+    const res = await insertContestRegistration(registrationData);
+    if (res && !res.success) {
+      throw new Error(res.error || 'Error al registrar');
+    }
+    setRegisteringContest(null);
+    triggerConfetti();
+    setVoteToast(`Inscripción registrada en ${registrationData.contestTitle}`);
+    setTimeout(() => setVoteToast(null), 3500);
+  };
+
   const handleToggleCompare = (venueId) => {
     setComparedVenueIds((prev) => {
       if (prev.includes(venueId)) {
@@ -654,7 +668,9 @@ export default function App() {
             </section>
           </>
         ) : activeTab === 'chocolatada' ? (
-          <ChocolatadaSection />
+          <ChocolatadaSection
+            onRegisterClick={(contest) => setRegisteringContest(contest)}
+          />
         ) : (
           <SecretAngelSection
             userAngelVote={userAngelVote}
@@ -748,6 +764,15 @@ export default function App() {
           initialChoice={angelModalInitialChoice}
           onClose={() => setIsAngelModalOpen(false)}
           onSubmitVote={handleAngelVoteSubmit}
+        />
+      )}
+
+      {/* Modal para Inscripción a los Concursos de la Chocolatada */}
+      {registeringContest && (
+        <ContestRegistrationModal
+          contest={registeringContest}
+          onClose={() => setRegisteringContest(null)}
+          onSubmitRegistration={handleContestRegistrationSubmit}
         />
       )}
     </div>

@@ -563,3 +563,53 @@ export async function insertOrUpdateAngelVote({ employeeCode, email, giftSuggest
   }
 }
 
+/**
+ * Registra una inscripción (individual o grupal) a un concurso de la Chocolatada Navideña
+ */
+export async function insertContestRegistration({
+  contestId,
+  contestTitle,
+  modality,
+  participantName,
+  employeeCode,
+  email,
+  area = '',
+  teamMembers = '',
+  notes = ''
+}) {
+  try {
+    const payload = {
+      contest_id: contestId,
+      contest_title: contestTitle,
+      modality,
+      participant_name: participantName.trim(),
+      employee_code: employeeCode.trim(),
+      email: email.trim().toLowerCase(),
+      area: (area || '').trim(),
+      team_members: (teamMembers || '').trim(),
+      notes: (notes || '').trim()
+    };
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/contest_registrations`, {
+      method: 'POST',
+      headers: {
+        ...headers,
+        Prefer: 'return=representation'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      return { success: false, error: errorText };
+    }
+
+    const data = await res.json();
+    return { success: true, data: Array.isArray(data) ? data[0] : data };
+  } catch (err) {
+    console.error('Error guardando inscripción de concurso en Supabase:', err);
+    return { success: false, error: err.message };
+  }
+}
+
+
