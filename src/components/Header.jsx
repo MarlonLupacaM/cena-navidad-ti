@@ -1,18 +1,19 @@
 import React from 'react';
-import { Clock, Utensils, Gift, Coffee } from 'lucide-react';
+import { Clock, Gift, Coffee, Sparkles } from 'lucide-react';
 
 export default function Header({ activeTab = 'chocolatada', onTabChange }) {
   const titleByTab = {
-    angel: 'Juego del Ángel Navideño',
     chocolatada: 'Gran Chocolatada Navideña',
-    cena: 'Elige tu Cena Navideña'
+    angel: 'Juego del Ángel Navideño',
+    deseos: 'Muro de Deseos'
   };
 
   const subtitleByTab = {
-    angel: 'Confirma tu participación en la dinámica del amigo secreto de Caja Arequipa.',
     chocolatada: 'Encuentro navideño, concursos y documentos oficiales para celebrar juntos.',
-    cena: 'Elige tu paquete de comida favorito para celebrar juntos este fin de año en Don Facu.'
+    angel: 'Dinámica del amigo secreto y normas de entrega de Caja Arequipa.',
+    deseos: 'Sugerencias para el regalo principal (S/ 50) del Juego del Ángel.'
   };
+
   return (
     <header
       className="relative text-white shadow-xl overflow-hidden border-b-4 border-[#01ACAD]"
@@ -37,27 +38,27 @@ export default function Header({ activeTab = 'chocolatada', onTabChange }) {
 
             <div className="space-y-1 sm:space-y-2">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight drop-shadow-md">
-                {titleByTab[activeTab] || titleByTab.cena}
+                {titleByTab[activeTab] || titleByTab.chocolatada}
               </h1>
               <p className="text-slate-200 text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed font-medium">
-                {subtitleByTab[activeTab] || subtitleByTab.cena}
+                {subtitleByTab[activeTab] || subtitleByTab.chocolatada}
               </p>
             </div>
           </div>
 
           {/* Indicador minimalista de estado */}
-          {activeTab === 'chocolatada' ? (
+          {activeTab === 'angel' ? (
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/15 shadow-xs self-start sm:self-center text-white">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <Clock className="w-3.5 h-3.5 text-[#01ACAD] shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-slate-100 tracking-wide whitespace-nowrap">
-                Inscripciones abiertas
+                Inscripciones cerradas
               </span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/15 shadow-xs self-start sm:self-center text-white">
-              <Clock className="w-3.5 h-3.5 text-[#01ACAD] shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-slate-100 tracking-wide whitespace-nowrap">
-                {activeTab === 'angel' ? 'Inscripciones cerradas' : 'Votación cerrada'}
+                {activeTab === 'deseos' ? 'Registro de deseos abierto' : 'Inscripciones abiertas'}
               </span>
             </div>
           )}
@@ -67,15 +68,15 @@ export default function Header({ activeTab = 'chocolatada', onTabChange }) {
         <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 flex items-center gap-2.5 sm:gap-3 flex-wrap">
           <button
             type="button"
-            onClick={() => onTabChange?.('cena')}
+            onClick={() => onTabChange?.('chocolatada')}
             className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-black transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'cena'
+              activeTab === 'chocolatada'
                 ? 'bg-white text-[#002559] shadow-md scale-102'
                 : 'bg-white/10 text-white/90 hover:bg-white/20 hover:text-white border border-white/10'
             }`}
           >
-            <Utensils className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#01ACAD]" />
-            <span>Cena & Menú</span>
+            <Coffee className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#01ACAD]" />
+            <span>Chocolatada</span>
           </button>
 
           <button
@@ -93,15 +94,15 @@ export default function Header({ activeTab = 'chocolatada', onTabChange }) {
 
           <button
             type="button"
-            onClick={() => onTabChange?.('chocolatada')}
+            onClick={() => onTabChange?.('deseos')}
             className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-black transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'chocolatada'
+              activeTab === 'deseos'
                 ? 'bg-white text-[#002559] shadow-md scale-102'
                 : 'bg-white/10 text-white/90 hover:bg-white/20 hover:text-white border border-white/10'
             }`}
           >
-            <Coffee className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#01ACAD]" />
-            <span>Chocolatada</span>
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#01ACAD]" />
+            <span>Muro de Deseos</span>
           </button>
         </div>
       </div>

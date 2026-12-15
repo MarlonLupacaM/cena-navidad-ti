@@ -612,4 +612,58 @@ export async function insertContestRegistration({
   }
 }
 
+/**
+ * Obtiene los deseos aprobados para el Regalo Principal (S/ 50)
+ */
+export async function getApprovedGiftWishes() {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/angel_gift_wishes?select=id,participant_name,gift_wish,created_at&is_approved=eq.true&order=participant_name.asc`,
+      {
+        method: 'GET',
+        headers
+      }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.warn('Error cargando muro de deseos:', err.message);
+    return null;
+  }
+}
+
+/**
+ * Registra un nuevo deseo de regalo principal (siempre entra con is_approved: false para aprobación)
+ */
+export async function insertGiftWish({ participantName, giftWish }) {
+  try {
+    const payload = {
+      participant_name: participantName.trim(),
+      gift_wish: giftWish.trim(),
+      is_approved: false
+    };
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/angel_gift_wishes`, {
+      method: 'POST',
+      headers: {
+        ...headers,
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      return { success: false, error: errorText };
+    }
+
+    return { success: true };
+  } catch (err) {
+    console.error('Error guardando deseo de regalo en Supabase:', err);
+    return { success: false, error: err.message };
+  }
+}
+
+
 
