@@ -107,29 +107,25 @@ export default function GiftWishesSection({ onWishSubmitted }) {
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* Cabecera de la sección + Buscador + Botón de Registro */}
+      {/* Cabecera con Anuncio de Referencia + Botón de Registro + Buscador */}
       <section className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <h2 className="text-lg sm:text-2xl font-black text-[#002559] leading-snug">
-            Muro de Deseos Navideños
-          </h2>
+        {/* Anuncio de referencia + Botón Agregar mi Deseo al lado */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex-1 p-3 sm:p-3.5 rounded-2xl bg-[#F4F7FB] border border-slate-200/80 text-xs text-slate-600 flex items-start sm:items-center gap-2.5 leading-relaxed">
+            <Info className="w-4 h-4 text-[#01ACAD] shrink-0 mt-0.5 sm:mt-0" />
+            <span className="font-medium">
+              Estas sugerencias son solo una referencia; se respetará y valorará cualquier regalo que elijas obsequiar, incluso si no es el publicado aquí.
+            </span>
+          </div>
 
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="shrink-0 self-start sm:self-center inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#002559] hover:bg-[#001c47] text-white text-xs sm:text-sm font-black transition shadow-sm active:scale-95 cursor-pointer"
+            className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-[#002559] hover:bg-[#001c47] text-white text-xs sm:text-sm font-black transition shadow-sm active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4 text-white shrink-0" />
             <span>Agregar mi Deseo</span>
           </button>
-        </div>
-
-        {/* Pequeño anuncio de referencia */}
-        <div className="p-3 rounded-2xl bg-[#F4F7FB] border border-slate-200/80 text-xs text-slate-600 flex items-start sm:items-center gap-2.5 leading-relaxed">
-          <Info className="w-4 h-4 text-[#01ACAD] shrink-0 mt-0.5 sm:mt-0" />
-          <span className="font-medium">
-            Estas sugerencias son solo una referencia; se respetará y valorará cualquier regalo que elijas obsequiar, incluso si no es el publicado aquí.
-          </span>
         </div>
 
         {/* Buscador rápido por nombre o regalo */}
